@@ -1,0 +1,87 @@
+# _Executable Class Crash Course
+
+## Table of Contents
+
+- [Introduction to _Executable](#introduction-to-_executable)
+- [Execution Flow](#execution-flow)
+- [Retry Logic](#retry-logic)
+- [Exponential backoff](#exponential-backoff)
+- [Error Handling](#error-handling)
+- [Logging & Debugging](#logging-&-debugging)
+- [Practical Examples](#practical-examples)
+
+## Introduction to _Executable
+* The Executable interface in the Hedera SDK is a base interface that both transactions and queries implement. It provides common methods for executing operations on the Hedera network.
+
+## Execution Flow
+
+-How _execute(client) works
+execution flow in the Hedera SDK:
+
+The typical execution flow for transactions and queries using the Executable interface follows these steps:
+
+1. Build → Create the transaction/query with required parameters
+1. FreezeWith(client) → Locks the transaction for signing
+1. Sign(privateKey) → Add required signatures
+1. Execute(client) → Submit to the network
+1. GetReceipt(client) → Confirm success/failure
+
+
+-Node selection, gRPC method execution, and request building
+
+-How child classes plug in via _make_request, _get_method, _map_response, etc.
+
+## Retry Logic
+
+-Handling network failures, gRPC errors, and node rotation
+
+## Exponential backoff
+
+-_should_retry decision flow
+
+## Error Handling
+
+-Mapping network errors to Python exceptions
+
+-Retryable vs fatal errors
+
+-MaxAttemptsError and other exception cases
+
+## Logging & Debugging
+
+-Request ID tracking
+
+-Attempt numbers, node info, backoff logging
+
+-Tips for debugging transaction/query failures
+
+## Practical Examples
+
+-Illustrate how a child class (Transaction or Query) implements _Executable abstract methods
+
+Step-by-step example of a transaction execution
+
+-How the response is mapped back to a usable SDK object
+
+-Visual Diagram (Optional but Recommended)
+
+-Show _Executable as the parent class
+
+-Child classes inheriting and plugging into the execution flow
+
+-Flow of request → execution → retry → response mapping
+
+Requirements
+
+-Written in clear, beginner-friendly Markdown
+
+-Include code snippets to illustrate concepts
+
+-Include diagrams if possible
+
+-Use Hedera-specific terminology appropriately
+
+-Make it easy to follow for developers new to Hedera SDK
+
+Optional: example scripts illustrating
+
