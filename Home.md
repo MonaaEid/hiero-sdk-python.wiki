@@ -32,6 +32,10 @@ The typical execution flow for transactions and queries using the Executable int
 -How child classes plug in via _make_request, _get_method, _map_response, etc.
 
 ## Retry Logic
+<img width="500" height="500" alt="retry logic" src="https://github.com/user-attachments/assets/90f686e2-8867-4daa-a83f-9b0bd613fb16" />
+
+
+Retry logic = Try the operation, wait progressively longer between attempts, pick a different node if needed, and give up after max attempts. This makes the system resilient to temporary network hiccups.
 
 -Handling network failures, gRPC errors, and node rotation
 
