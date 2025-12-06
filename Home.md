@@ -20,11 +20,11 @@ execution flow in the Hedera SDK:
 
 The typical execution flow for transactions and queries using the Executable interface follows these steps:
 
-1. Build → Create the transaction/query with required parameters
-1. FreezeWith(client) → Locks the transaction for signing
-1. Sign(privateKey) → Add required signatures
-1. Execute(client) → Submit to the network
-1. GetReceipt(client) → Confirm success/failure
+1. **Build** → Create the transaction/query with required parameters
+2. **FreezeWith(client)** → Locks the transaction for signing
+3. **Sign(privateKey)** → Add required signatures
+4. **Execute(client)** → Submit to the network
+5. **GetReceipt(client)** → Confirm success/failure
 
 
 -Node selection, gRPC method execution, and request building
@@ -35,15 +35,21 @@ The typical execution flow for transactions and queries using the Executable int
 <img width="500" height="500" alt="retry logic" src="https://github.com/user-attachments/assets/90f686e2-8867-4daa-a83f-9b0bd613fb16" />
 
 
-Retry logic = Try the operation, wait progressively longer between attempts, pick a different node if needed, and give up after max attempts. This makes the system resilient to temporary network hiccups.
+**_Retry logic = Try the operation, wait progressively longer between attempts, pick a different node if needed, and give up after max attempts. This makes the system resilient to temporary network hiccups._**
 
 -Handling network failures, gRPC errors, and node rotation
 
 ## Exponential backoff
+Key Steps:
 
--_should_retry decision flow
+ * First retry: wait `_min_backoff` ms
+ * Second retry: wait 2× that
+ * Third retry: wait 4× that (doubling each time)
+ * Stops growing at `_max_backoff`
 
-## Error Handling
+_Why? Gives the network time to recover between attempts without hammering it immediately._
+
+_##_ Error Handling
 
 -Mapping network errors to Python exceptions
 
